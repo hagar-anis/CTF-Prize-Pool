@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CTF Prize Pool · Flag strength</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="topbar">
+    <a class="brand" href="admin.html">
+      <span class="brand-flag" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+      <span class="brand-name">CTF Prize Pool <span class="brand-role">Flag strength checker</span></span>
+    </a>
+    <a class="nav-link" href="admin.html" style="margin-left:auto">Back to the console</a>
+  </nav>
+
+  <main>
+    <section class="hero" style="align-items:start">
+      <div>
+        <h1>Every flag hash is public. Is your flag guessable?</h1>
+        <p>The contract stores keccak256(flag) for every challenge, and anyone can read it. An attacker can't reverse a hash, but they can guess flags, hash each guess, and compare, exactly like the proof-of-work loop: try, hash, check, repeat.</p>
+      </div>
+      <div class="vault">
+        <div class="vault-amount"><span id="rate">–</span> <small>guesses per second</small></div>
+        <div class="vault-caption">Measured live in this browser. A GPU rig is around a million times faster.</div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <div>
+        <section class="panel">
+          <h2>Test a flag</h2>
+          <p class="lede">Type a flag in the form CTF{...}. Nothing is sent anywhere: all the work happens in this page.</p>
+          <form class="form-grid" id="flagForm">
+            <label>Flag <input id="flag" value="CTF{zx9k}" autocomplete="off" spellcheck="false" /></label>
+            <div class="row">
+              <button class="btn" type="submit">Attack it</button>
+              <button class="btn ghost" type="button" id="strongBtn">Generate a strong flag</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel">
+          <h2>Attack</h2>
+          <dl class="receipt-grid" id="attackInfo">
+            <dt>Public hash (what the attacker sees)</dt><dd id="targetHash">–</dd>
+            <dt>Characters tried</dt><dd id="charset">–</dd>
+            <dt>Possible flags</dt><dd id="space">–</dd>
+            <dt>Guesses so far</dt><dd id="tried">–</dd>
+            <dt>Current guess</dt><dd id="current">–</dd>
+          </dl>
+          <div id="verdict" class="muted">Press “Attack it” to start.</div>
+        </section>
+      </div>
+
+      <aside>
+        <section class="panel">
+          <h2>How long would it take?</h2>
+          <p class="lede">Time to try every possible flag of the same length and characters.</p>
+          <table class="plain">
+            <thead><tr><th>Attacker</th><th>Time</th></tr></thead>
+            <tbody id="estimates"><tr><td colspan="2" class="muted">Test a flag first.</td></tr></tbody>
+          </table>
+        </section>
+        <section class="panel">
+          <h2>The rule</h2>
+          <p class="lede" style="margin:0">Use long random flags, like CTF{ followed by 32 random hex characters. Each extra character multiplies the attacker's work, so a long flag can't be found from its hash.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script type="module" src="flag-strength.js"></script>
+</body>
+</html>

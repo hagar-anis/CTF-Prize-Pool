@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CTF Prize Pool</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-flag" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+      <span class="brand-name">CTF Prize Pool <span class="brand-role">Player arena · <span id="competitionLabel"></span></span></span>
+    </a>
+    <ol class="phase-track" id="phaseTrack" aria-label="Competition phases"></ol>
+    <button class="wallet-chip" id="walletChip"><span class="dot"></span><span class="label">Sign in</span></button>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h1>Capture the flag. The contract holds the prize.</h1>
+        <p>Every entry fee goes into a smart contract, not to an organizer. Answers are sealed before they are revealed, so nobody can copy your flag from the public mempool.</p>
+      </div>
+      <div class="vault" aria-live="polite">
+        <div class="vault-amount"><span id="poolAmount">0</span> <small>CTF in the prize pool</small></div>
+        <div class="vault-caption" id="vaultCaption">Held by the contract until the competition ends</div>
+        <div class="vault-row">
+          <div><b id="playerCount">0</b>players</div>
+          <div><b id="entryFee">–</b>entry fee</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <div>
+        <section class="panel">
+          <h2>Your status</h2>
+          <div class="action-area" id="actionArea"><p class="muted">Sign in to play.</p></div>
+        </section>
+
+        <section class="panel">
+          <h2>Challenges</h2>
+          <p class="lede" id="challengeHint">Solve a challenge, then seal your flag. Nobody can read a sealed answer until you open it in the reveal phase.</p>
+          <div class="challenges" id="challenges"></div>
+        </section>
+      </div>
+
+      <aside>
+        <section class="panel">
+          <h2>Scoreboard</h2>
+          <div id="podium"></div>
+          <p class="lede">Prizes are split by score: your share = pool × your points ÷ all points.</p>
+          <div id="prizeSplit"></div>
+          <ol class="score-list" id="scoreboard"></ol>
+        </section>
+
+      </aside>
+    </div>
+  </main>
+
+  <script type="module" src="player.js"></script>
+</body>
+</html>

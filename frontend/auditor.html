@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CTF Prize Pool · Audit view</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="details" data-always-details="true">
+  <nav class="topbar">
+    <a class="brand" href="auditor.html">
+      <span class="brand-flag" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+      <span class="brand-name">CTF Prize Pool <span class="brand-role">Audit view · <span id="competitionLabel"></span></span></span>
+    </a>
+    <ol class="phase-track" id="phaseTrack" aria-label="Competition phases"></ol>
+    <button class="wallet-chip" id="walletChip"><span class="dot"></span><span class="label">Sign in</span></button>
+  </nav>
+
+  <main>
+    <div id="denied" class="denied hidden">
+      <h1>Auditors only</h1>
+      <p class="lede" style="margin:0 auto 18px">This view is for the organizer and the auditors the organizer has approved in the factory contract.</p>
+      <a class="btn" href="index.html">Go to the player arena</a>
+    </div>
+
+    <div id="console" class="hidden">
+      <section class="panel" style="margin-bottom:20px">
+        <div class="row" style="justify-content:space-between">
+          <div>
+            <h2>Competition</h2>
+            <p class="lede" style="margin:0">Read-only. Everything here comes straight from the blockchain.</p>
+          </div>
+          <select class="input" id="competitionPick" aria-label="Choose a competition"></select>
+        </div>
+      </section>
+
+      <div class="layout">
+        <div>
+          <section class="panel">
+            <h2>Sealed answers</h2>
+            <p class="lede">What the blockchain stores for each answer: only keccak256(flag, player, secret). Copying one is useless, because the player's address is inside it.</p>
+            <table class="plain">
+              <thead><tr><th>Player</th><th>Challenge</th><th>Commitment</th><th>Status</th></tr></thead>
+              <tbody id="sealRows"></tbody>
+            </table>
+          </section>
+
+          <section class="panel">
+            <h2>Transaction ledger</h2>
+            <p class="lede">Every event emitted by this competition's contract, with its block, transaction and gas.</p>
+            <table class="plain">
+              <thead><tr><th>Block</th><th>Event</th><th>Gas used</th><th>Transaction</th></tr></thead>
+              <tbody id="ledgerRows"></tbody>
+            </table>
+          </section>
+        </div>
+
+        <aside>
+          <section class="panel">
+            <div class="vault">
+              <div class="vault-amount"><span id="poolAmount">0</span> <small>CTF collected</small></div>
+              <div class="vault-caption"><span id="contractBalance">0</span> CTF held by the contract right now</div>
+              <div class="vault-row">
+                <div><b id="playerCount">0</b>players</div>
+                <div><b id="totalScore">0</b>total points</div>
+              </div>
+              <div id="moneyFlow"></div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2>Challenges</h2>
+            <table class="plain">
+              <thead><tr><th>#</th><th>Points</th><th>Flag hash</th></tr></thead>
+              <tbody id="challengeRows"></tbody>
+            </table>
+          </section>
+
+          <section class="panel">
+            <h2>Players</h2>
+            <table class="plain">
+              <thead><tr><th>Player</th><th>Wallet</th><th>Score</th></tr></thead>
+              <tbody id="playerRows"></tbody>
+            </table>
+          </section>
+
+          <section class="panel" id="stepDownPanel">
+            <h2>Your role</h2>
+            <p class="lede">The organizer can't remove you, so your checks stay independent. You can step down at any time.</p>
+            <button class="btn ghost" id="stepDownBtn">Step down as auditor</button>
+          </section>
+
+          <section class="panel">
+            <h2>Contracts</h2>
+            <table class="plain" id="contractInfo"></table>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="auditor.js"></script>
+</body>
+</html>

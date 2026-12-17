@@ -1,0 +1,138 @@
+Compiled 15 Solidity files successfully (evm target: paris).
+
+  3. Commit (sealed answers)
+    ✔ a registered player can commit a sealed answer
+    ✔ rejects committing twice for the same challenge
+    ✔ rejects a player who did not register
+    ✔ rejects a challenge that does not exist
+
+  9. Deadlines
+    ✔ stores the answer deadline when the competition starts
+    ✔ rejects a start with zero time (invalid)
+    ✔ rejects a sealed answer after the answer time is over
+    ✔ any player can open the reveal once the answer time is over
+    ✔ the organizer can close answers early, and players still get the full reveal time
+    ✔ rejects opening a seal after the reveal time is over
+    ✔ a player cannot end the game before the reveal deadline, but can after it
+    ✔ FAIRNESS: the organizer cannot cut the reveal short to block a player
+    ✔ once every sealed answer is opened, the game can end right away
+    ✔ full game without the organizer after the start: players finish it and get paid
+
+  7. Factory (new competitions)
+    ✔ the organizer can create a competition and becomes its owner
+    ✔ each new competition is a separate contract
+    ✔ only the organizer can create competitions
+    ✔ the organizer can add an auditor
+    ✔ only the organizer can add auditors
+    ✔ the organizer cannot audit their own competition
+    ✔ the organizer cannot remove an auditor
+    ✔ an auditor can step down by themselves
+    ✔ only the owner can transfer a pool's ownership
+
+  5. Prizes
+    ✔ splits the pool by score (300 : 100)
+    ✔ rejects claiming twice
+    ✔ a player with zero points gets nothing
+
+  5b. Rounding remainder
+    ✔ the pool always pays out completely, even when the split isn't exact
+
+  6. Cancel and refund
+    ✔ owner can cancel and players get their fee back
+    ✔ rejects refunding twice
+    ✔ if nobody scores, ending the competition cancels it (no stuck money)
+
+  2. Setup and registration
+    ✔ the organizer cannot play in their own competition
+    ✔ starts in the Registration phase with 2 challenges
+    ✔ only the owner can add challenges
+    ✔ registering moves the entry fee into the pool
+    ✔ rejects registering twice
+    ✔ rejects registering without approving the tokens first
+    ✔ rejects registering after the competition started
+    ✔ cannot start the competition with no players
+
+  4. Reveal (opening the answers)
+    ✔ cannot reveal before the owner starts the Reveal phase
+    ✔ correct reveal gives the points
+    ✔ FRONT-RUNNING BLOCKED: copying someone else's commitment does not work
+    ✔ rejects the wrong salt
+    ✔ rejects a wrong flag
+    ✔ rejects revealing twice
+    ✔ only the organizer can close answers before the deadline
+
+  1. Token (CTFToken)
+    ✔ gives 100 tokens from the faucet
+    ✔ rejects using the faucet twice
+    ✔ only the owner can mint
+
+  8. Input validation
+    CTFToken
+      ✔ the owner can mint tokens
+      ✔ rejects minting to the zero address
+      ✔ rejects minting zero tokens
+    CTFPrizePool
+      ✔ rejects deploying with no token or a zero fee
+      ✔ rejects a challenge with no name, no flag hash or zero points
+      ✔ cannot start without challenges
+      ✔ counts the players
+      ✔ rejects an empty commitment
+      ✔ rejects revealing a challenge that doesn't exist or was never sealed
+      ✔ cannot cancel once answers are being revealed
+      ✔ someone who never joined cannot ask for a refund
+      ✔ cannot hand the competition to the zero address
+    CTFFactory
+      ✔ rejects deploying without a token
+      ✔ has no current competition before the first one is created
+      ✔ rejects the zero address or the same auditor twice
+
+·--------------------------------------|----------------------------|-------------|-----------------------------·
+|         Solc version: 0.8.20         ·  Optimizer enabled: false  ·  Runs: 200  ·  Block limit: 30000000 gas  │
+·······································|····························|·············|······························
+|  Methods                                                                                                      │
+·················|·····················|··············|·············|·············|···············|··············
+|  Contract      ·  Method             ·  Min         ·  Max        ·  Avg        ·  # calls      ·  usd (avg)  │
+·················|·····················|··············|·············|·············|···············|··············
+|  CTFFactory    ·  addAuditor         ·           -  ·          -  ·      48385  ·            5  ·          -  │
+·················|·····················|··············|·············|·············|···············|··············
+|  CTFFactory    ·  createCompetition  ·     3392536  ·    3409636  ·    3406216  ·            5  ·          -  │
+·················|·····················|··············|·············|·············|···············|··············
+|  CTFFactory    ·  resignAsAuditor    ·           -  ·          -  ·      23387  ·            2  ·          -  │
+·················|·····················|··············|·············|·············|···············|··············
+|  CTFPrizePool  ·  addChallenge       ·      103323  ·     120399  ·     111861  ·          104  ·          -  │
+·················|·····················|··············|·············|·············|···············|··············
+|  CTFPrizePool  ·  cancelCompetition  ·           -  ·          -  ·      47258  ·            3  ·          -  │
+·················|·····················|··············|·············|·············|···············|··············
+|  CTFPrizePool  ·  claimPrize         ·       81266  ·     120501  ·     105788  ·            8  ·          -  │
+·················|·····················|··············|·············|·············|···············|··············
+|  CTFPrizePool  ·  commitFlag         ·       60301  ·      77401  ·      69086  ·           37  ·          -  │
+·················|·····················|··············|·············|·············|···············|··············
+|  CTFPrizePool  ·  endCompetition     ·       32306  ·      36517  ·      33073  ·           11  ·          -  │
+·················|·····················|··············|·············|·············|···············|··············
+|  CTFPrizePool  ·  refund             ·       68374  ·      73174  ·      69974  ·            3  ·          -  │
+·················|·····················|··············|·············|·············|···············|··············
+|  CTFPrizePool  ·  register           ·      106868  ·     158168  ·     126640  ·           96  ·          -  │
+·················|·····················|··············|·············|·············|···············|··············
+|  CTFPrizePool  ·  revealFlag         ·       78894  ·     130158  ·     114866  ·           19  ·          -  │
+·················|·····················|··············|·············|·············|···············|··············
+|  CTFPrizePool  ·  startCompetition   ·           -  ·          -  ·      96716  ·           30  ·          -  │
+·················|·····················|··············|·············|·············|···············|··············
+|  CTFPrizePool  ·  startReveal        ·       54585  ·      56695  ·      54902  ·           20  ·          -  │
+·················|·····················|··············|·············|·············|···············|··············
+|  CTFToken      ·  approve            ·       25003  ·      46975  ·      46833  ·          157  ·          -  │
+·················|·····················|··············|·············|·············|···············|··············
+|  CTFToken      ·  faucet             ·       74951  ·      92051  ·      80651  ·          156  ·          -  │
+·················|·····················|··············|·············|·············|···············|··············
+|  CTFToken      ·  mint               ·           -  ·          -  ·      37054  ·            1  ·          -  │
+·················|·····················|··············|·············|·············|···············|··············
+|  Deployments                         ·                                          ·  % of limit   ·             │
+·······································|··············|·············|·············|···············|··············
+|  CTFFactory                          ·     4602659  ·    4602671  ·    4602670  ·       15.3 %  ·          -  │
+·······································|··············|·············|·············|···············|··············
+|  CTFPrizePool                        ·     3594429  ·    3594441  ·    3594440  ·         12 %  ·          -  │
+·······································|··············|·············|·············|···············|··············
+|  CTFToken                            ·           -  ·          -  ·    1258283  ·        4.2 %  ·          -  │
+·--------------------------------------|--------------|-------------|-------------|---------------|-------------·
+
+  63 passing (24s)
+

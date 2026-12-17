@@ -1,0 +1,91 @@
+
+
+  3. Commit (sealed answers)
+    ✔ a registered player can commit a sealed answer (306ms)
+    ✔ rejects committing twice for the same challenge (157ms)
+    ✔ rejects a player who did not register (53ms)
+    ✔ rejects a challenge that does not exist (87ms)
+
+  9. Deadlines
+    ✔ stores the answer deadline when the competition starts (97ms)
+    ✔ rejects a start with zero time (invalid) (236ms)
+    ✔ rejects a sealed answer after the answer time is over (220ms)
+    ✔ any player can open the reveal once the answer time is over (72ms)
+    ✔ the organizer can close answers early, and players still get the full reveal time (43ms)
+    ✔ rejects opening a seal after the reveal time is over (139ms)
+    ✔ a player cannot end the game before the reveal deadline, but can after it (157ms)
+    ✔ FAIRNESS: the organizer cannot cut the reveal short to block a player (108ms)
+    ✔ once every sealed answer is opened, the game can end right away (51ms)
+    ✔ full game without the organizer after the start: players finish it and get paid (115ms)
+
+  7. Factory (new competitions)
+    ✔ the organizer can create a competition and becomes its owner (276ms)
+    ✔ each new competition is a separate contract (206ms)
+    ✔ only the organizer can create competitions (55ms)
+    ✔ the organizer can add an auditor (748ms)
+    ✔ only the organizer can add auditors (52ms)
+    ✔ the organizer cannot audit their own competition (47ms)
+    ✔ the organizer cannot remove an auditor (262ms)
+    ✔ an auditor can step down by themselves (669ms)
+    ✔ only the owner can transfer a pool's ownership (86ms)
+
+  5. Prizes
+    ✔ splits the pool by score (300 : 100) (261ms)
+    ✔ rejects claiming twice (54ms)
+    ✔ a player with zero points gets nothing (58ms)
+
+  5b. Rounding remainder
+    ✔ the pool always pays out completely, even when the split isn't exact (233ms)
+
+  6. Cancel and refund
+    ✔ owner can cancel and players get their fee back
+    ✔ rejects refunding twice (73ms)
+    ✔ if nobody scores, ending the competition cancels it (no stuck money) (72ms)
+
+  2. Setup and registration
+    ✔ the organizer cannot play in their own competition (49ms)
+    ✔ starts in the Registration phase with 2 challenges
+    ✔ only the owner can add challenges (72ms)
+    ✔ registering moves the entry fee into the pool (316ms)
+    ✔ rejects registering twice (72ms)
+    ✔ rejects registering without approving the tokens first (57ms)
+    ✔ rejects registering after the competition started (62ms)
+    ✔ cannot start the competition with no players (49ms)
+
+  4. Reveal (opening the answers)
+    ✔ cannot reveal before the owner starts the Reveal phase (63ms)
+    ✔ correct reveal gives the points (262ms)
+    ✔ FRONT-RUNNING BLOCKED: copying someone else's commitment does not work (55ms)
+    ✔ rejects the wrong salt (55ms)
+    ✔ rejects a wrong flag (89ms)
+    ✔ rejects revealing twice (60ms)
+    ✔ only the organizer can close answers before the deadline (57ms)
+
+  1. Token (CTFToken)
+    ✔ gives 100 tokens from the faucet
+    ✔ rejects using the faucet twice (49ms)
+    ✔ only the owner can mint (66ms)
+
+  8. Input validation
+    CTFToken
+      ✔ the owner can mint tokens
+      ✔ rejects minting to the zero address (60ms)
+      ✔ rejects minting zero tokens (53ms)
+    CTFPrizePool
+      ✔ rejects deploying with no token or a zero fee (170ms)
+      ✔ rejects a challenge with no name, no flag hash or zero points (171ms)
+      ✔ cannot start without challenges (113ms)
+      ✔ counts the players
+      ✔ rejects an empty commitment (102ms)
+      ✔ rejects revealing a challenge that doesn't exist or was never sealed (192ms)
+      ✔ cannot cancel once answers are being revealed (78ms)
+      ✔ someone who never joined cannot ask for a refund (56ms)
+      ✔ cannot hand the competition to the zero address (55ms)
+    CTFFactory
+      ✔ rejects deploying without a token (104ms)
+      ✔ has no current competition before the first one is created (63ms)
+      ✔ rejects the zero address or the same auditor twice (123ms)
+
+
+  63 passing (23s)
+

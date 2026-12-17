@@ -1,0 +1,125 @@
+
+Version
+=======
+> solidity-coverage: v0.8.17
+
+Instrumenting for coverage...
+=============================
+
+> CTFFactory.sol
+> CTFPrizePool.sol
+> CTFToken.sol
+
+Compilation:
+============
+
+Compiled 15 Solidity files successfully (evm target: paris).
+
+Network Info
+============
+> HardhatEVM: v2.26.5
+> network:    hardhat
+
+
+
+  3. Commit (sealed answers)
+    ✔ a registered player can commit a sealed answer (312ms)
+    ✔ rejects committing twice for the same challenge (178ms)
+    ✔ rejects a player who did not register (67ms)
+    ✔ rejects a challenge that does not exist (60ms)
+
+  9. Deadlines
+    ✔ stores the answer deadline when the competition starts (78ms)
+    ✔ rejects a start with zero time (invalid) (318ms)
+    ✔ rejects a sealed answer after the answer time is over (121ms)
+    ✔ any player can open the reveal once the answer time is over (91ms)
+    ✔ the organizer can close answers early, and players still get the full reveal time
+    ✔ rejects opening a seal after the reveal time is over (105ms)
+    ✔ a player cannot end the game before the reveal deadline, but can after it (169ms)
+    ✔ FAIRNESS: the organizer cannot cut the reveal short to block a player (235ms)
+    ✔ once every sealed answer is opened, the game can end right away (72ms)
+    ✔ full game without the organizer after the start: players finish it and get paid (181ms)
+
+  7. Factory (new competitions)
+    ✔ the organizer can create a competition and becomes its owner (307ms)
+    ✔ each new competition is a separate contract (226ms)
+    ✔ only the organizer can create competitions (58ms)
+    ✔ the organizer can add an auditor (812ms)
+    ✔ only the organizer can add auditors (63ms)
+    ✔ the organizer cannot audit their own competition (73ms)
+    ✔ the organizer cannot remove an auditor (273ms)
+    ✔ an auditor can step down by themselves (720ms)
+    ✔ only the owner can transfer a pool's ownership (121ms)
+
+  5. Prizes
+    ✔ splits the pool by score (300 : 100) (505ms)
+    ✔ rejects claiming twice (67ms)
+    ✔ a player with zero points gets nothing (97ms)
+
+  5b. Rounding remainder
+    ✔ the pool always pays out completely, even when the split isn't exact (299ms)
+
+  6. Cancel and refund
+    ✔ owner can cancel and players get their fee back
+    ✔ rejects refunding twice (78ms)
+    ✔ if nobody scores, ending the competition cancels it (no stuck money) (160ms)
+
+  2. Setup and registration
+    ✔ the organizer cannot play in their own competition (62ms)
+    ✔ starts in the Registration phase with 2 challenges
+    ✔ only the owner can add challenges (50ms)
+    ✔ registering moves the entry fee into the pool (344ms)
+    ✔ rejects registering twice (66ms)
+    ✔ rejects registering without approving the tokens first (76ms)
+    ✔ rejects registering after the competition started (66ms)
+    ✔ cannot start the competition with no players (77ms)
+
+  4. Reveal (opening the answers)
+    ✔ cannot reveal before the owner starts the Reveal phase (79ms)
+    ✔ correct reveal gives the points (301ms)
+    ✔ FRONT-RUNNING BLOCKED: copying someone else's commitment does not work (81ms)
+    ✔ rejects the wrong salt (57ms)
+    ✔ rejects a wrong flag (60ms)
+    ✔ rejects revealing twice (114ms)
+    ✔ only the organizer can close answers before the deadline (77ms)
+
+  1. Token (CTFToken)
+    ✔ gives 100 tokens from the faucet
+    ✔ rejects using the faucet twice (60ms)
+    ✔ only the owner can mint (66ms)
+
+  8. Input validation
+    CTFToken
+      ✔ the owner can mint tokens
+      ✔ rejects minting to the zero address (99ms)
+      ✔ rejects minting zero tokens (58ms)
+    CTFPrizePool
+      ✔ rejects deploying with no token or a zero fee (197ms)
+      ✔ rejects a challenge with no name, no flag hash or zero points (216ms)
+      ✔ cannot start without challenges (113ms)
+      ✔ counts the players
+      ✔ rejects an empty commitment (94ms)
+      ✔ rejects revealing a challenge that doesn't exist or was never sealed (233ms)
+      ✔ cannot cancel once answers are being revealed (172ms)
+      ✔ someone who never joined cannot ask for a refund (124ms)
+      ✔ cannot hand the competition to the zero address (87ms)
+    CTFFactory
+      ✔ rejects deploying without a token (123ms)
+      ✔ has no current competition before the first one is created (78ms)
+      ✔ rejects the zero address or the same auditor twice (163ms)
+
+
+  63 passing (21s)
+
+-------------------|----------|----------|----------|----------|----------------|
+File               |  % Stmts | % Branch |  % Funcs |  % Lines |Uncovered Lines |
+-------------------|----------|----------|----------|----------|----------------|
+ contracts/        |      100 |    90.15 |      100 |      100 |                |
+  CTFFactory.sol   |      100 |      100 |      100 |      100 |                |
+  CTFPrizePool.sol |      100 |     87.5 |      100 |      100 |                |
+  CTFToken.sol     |      100 |      100 |      100 |      100 |                |
+-------------------|----------|----------|----------|----------|----------------|
+All files          |      100 |    90.15 |      100 |      100 |                |
+-------------------|----------|----------|----------|----------|----------------|
+
+> Istanbul reports written to ./coverage/ and ./coverage.json

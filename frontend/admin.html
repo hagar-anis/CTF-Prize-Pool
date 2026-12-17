@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CTF Prize Pool · Organizer console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="details" data-always-details="true">
+  <nav class="topbar">
+    <a class="brand" href="admin.html">
+      <span class="brand-flag" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+      <span class="brand-name">CTF Prize Pool <span class="brand-role">Organizer console · <span id="competitionLabel"></span></span></span>
+    </a>
+    <a class="nav-link" href="auditor.html">Audit view</a>
+    <a class="nav-link" href="flag-strength.html">Flag strength</a>
+    <ol class="phase-track" id="phaseTrack" aria-label="Competition phases"></ol>
+    <button class="wallet-chip" id="walletChip"><span class="dot"></span><span class="label">Sign in</span></button>
+  </nav>
+
+  <main>
+    <div id="denied" class="denied hidden">
+      <h1>Organizer access only</h1>
+      <p class="lede" style="margin:0 auto 18px">This console only opens for the wallet that deployed the contract. Even if someone bypassed this page, the contract itself rejects their calls with “Not authorized”.</p>
+      <a class="btn" href="index.html">Go to the player arena</a>
+    </div>
+
+    <div id="console" class="hidden">
+      <div class="layout">
+        <div>
+          <section class="panel phase-control">
+            <h2>Competition phase</h2>
+            <div class="phase-now" id="phaseNow">–</div>
+            <div class="lede" id="phaseExplain"></div>
+            <div class="row" id="phaseActions"></div>
+          </section>
+
+          <section class="panel hidden" id="newCompetition">
+            <h2>Start a new competition</h2>
+            <p class="lede">Creates a brand-new prize pool contract through the factory. This competition stays on the blockchain, so players who haven't claimed yet can still claim their prize.</p>
+            <form class="row" id="newCompetitionForm">
+              <label class="muted" for="newFee">Entry fee (CTF)</label>
+              <input id="newFee" type="number" min="1" step="1" value="10" required style="width:110px;border:1px solid var(--line);border-radius:var(--radius-sm);padding:9px 10px" />
+              <button class="btn big" type="submit">Create competition</button>
+            </form>
+          </section>
+
+          <section class="panel">
+            <h2>Add a challenge</h2>
+            <p class="lede">Only the hash of the flag is stored on the blockchain. The flag itself never leaves this page. Use long random flags: <a href="flag-strength.html">check a flag's strength</a>.</p>
+            <form class="form-grid" id="challengeForm">
+              <label>Name <input id="chName" required placeholder="Reverse 101: Crackme" /></label>
+              <label>Flag <input id="chFlag" required placeholder="CTF{...}" autocomplete="off" spellcheck="false" /></label>
+              <label>Points <input id="chPoints" required type="number" min="1" placeholder="250" /></label>
+              <div class="row"><button class="btn" id="addBtn" type="submit">Add challenge</button>
+                <span class="muted" id="addLocked"></span></div>
+            </form>
+          </section>
+
+          <section class="panel">
+            <h2>Challenges</h2>
+            <table class="plain">
+              <thead><tr><th>#</th><th>Name</th><th>Points</th></tr></thead>
+              <tbody id="challengeRows"></tbody>
+            </table>
+          </section>
+        </div>
+
+        <aside>
+          <section class="panel">
+            <div class="vault">
+              <div class="vault-amount"><span id="poolAmount">0</span> <small>CTF collected</small></div>
+              <div class="vault-caption"><span id="contractBalance">0</span> CTF still held by the contract</div>
+              <div class="vault-row">
+                <div><b id="playerCount">0</b>players</div>
+                <div><b id="totalScore">0</b>total points</div>
+              </div>
+              <div id="moneyFlow"></div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2>Players</h2>
+            <table class="plain">
+              <thead><tr><th>Player</th><th>Score</th><th>Paid out</th></tr></thead>
+              <tbody id="playerRows"></tbody>
+            </table>
+          </section>
+
+
+          <section class="panel">
+            <h2>Auditors</h2>
+            <p class="lede">Auditors verify that the competition is fair. You can add auditors, but you can't remove them: only an auditor can step down. Stored in the factory contract.</p>
+            <ul class="auditor-list" id="auditorList"></ul>
+            <form class="form-grid" id="auditorForm" style="margin-top:10px">
+              <input id="auditorAddress" placeholder="Username, e.g. carol" required spellcheck="false" />
+              <button class="btn ghost" type="submit">Add auditor</button>
+            </form>
+          </section>
+
+          <section class="panel danger-zone">
+            <h2>Cancel the competition</h2>
+            <p class="lede">Every player can then take their entry fee back. Only possible before the reveal phase.</p>
+            <button class="btn red" id="cancelBtn">Cancel competition</button>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
